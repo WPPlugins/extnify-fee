@@ -1,0 +1,16 @@
+{
+    "name": "Extnify Fee Rules",
+    "title": "Extnify Fee Rules for WooCommerce",
+    "version": "1.0.1",
+    "description": "Conditional cart fees for WooCommerce — flat or percentage fees, gated by shipping zone, payment method or shipping method.",
+    "author": "Extnify Labs LLC",
+    "author_uri": "https://extnify.com",
+    "plugin_uri": "https://extnify.com/platforms/woocommerce",
+    "text_domain": "extnify-fee",
+    "requires_php": "7.4",
+    "requires_wp": "6.0",
+    "requires_wc": "7.1.0",
+    "tested_wc": "11.0.1",
+    "upgrade_url": "https://extnify.com/products/extnify-fee-rules-pro",
+    "features": {}
+}

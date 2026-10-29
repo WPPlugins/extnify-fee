@@ -202,7 +202,7 @@ class XFee_Back {
 
         // slug, icon, url, title, subtitle, arrow ('ext' = ↗, 'go' = ›)
         $cards = array(
-            array( 'docs',    'dashicons-book-alt',      'https://extnify.com/docs/woocommerce/extnify-fee-rules-pro-woocommerce', __( 'Documentation', 'extnify-fee' ), __( 'Guides and how-tos', 'extnify-fee' ),   'ext' ),
+            array( 'docs',    'dashicons-book-alt',      'https://extnify.com/docs/woocommerce/extnify-fee-rules-woocommerce', __( 'Documentation', 'extnify-fee' ), __( 'Guides and how-tos', 'extnify-fee' ),   'ext' ),
             array( 'support', 'dashicons-sos',           'https://extnify.com/tickets', __( 'Request support', 'extnify-fee' ), __( 'Get help from our team', 'extnify-fee' ), 'go' ),
             array( 'ext',     'dashicons-admin-plugins', 'https://extnify.com/platforms/woocommerce',                     __( 'More extensions', 'extnify-fee' ), __( 'Other plugins by us', 'extnify-fee' ),  'ext' ),
         );

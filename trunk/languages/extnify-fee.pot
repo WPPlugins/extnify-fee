@@ -1,0 +1,366 @@
+# Copyright (C) 2026 Extnify Labs LLC
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Extnify Shipping Rules for WooCommerce 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/extnify-fee\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-25T15:43:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: extnify-fee\n"
+
+#. Plugin Name of the plugin
+#: extnify-fee.php
+msgid "Extnify Shipping Rules for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: extnify-fee.php
+msgid "https://extnify.com/platforms/woocommerce"
+msgstr ""
+
+#. Description of the plugin
+#: extnify-fee.php
+msgid "Zone-based shipping rules for WooCommerce — flat, subtotal and table-rate costs per shipping zone."
+msgstr ""
+
+#. Author of the plugin
+#: extnify-fee.php
+msgid "Extnify Labs LLC"
+msgstr ""
+
+#. Author URI of the plugin
+#: extnify-fee.php
+msgid "https://extnify.com"
+msgstr ""
+
+#: admin/controller.php:71
+msgid "Extnify Shipping Rules was added to your shipping zones — it will now appear at checkout."
+msgstr ""
+
+#: admin/controller.php:99
+msgid "Extnify Shipping Rules:"
+msgstr ""
+
+#: admin/controller.php:100
+msgid "It isn't in any shipping zone yet — your methods won't appear at checkout until it is."
+msgstr ""
+
+#: admin/controller.php:102
+msgid "Add it to a zone"
+msgstr ""
+
+#: admin/controller.php:104
+msgid "or set it up manually in WooCommerce → Settings → Shipping"
+msgstr ""
+
+#: admin/controller.php:155
+#: admin/controller.php:156
+#: admin/controller.php:211
+#: admin/controller.php:704
+#: front/class-shipping-method.php:30
+#: front/class-shipping-method.php:40
+#: front/class-shipping-method.php:49
+msgid "Extnify Shipping Rules"
+msgstr ""
+
+#: admin/controller.php:221
+#: admin/controller.php:225
+#: admin/controller.php:385
+msgid "Enabled"
+msgstr ""
+
+#: admin/controller.php:222
+#: admin/controller.php:226
+#: admin/controller.php:386
+msgid "Disabled"
+msgstr ""
+
+#: admin/controller.php:236
+#: admin/controller.php:438
+msgid "General"
+msgstr ""
+
+#: admin/controller.php:237
+msgid "Grouping"
+msgstr ""
+
+#: admin/controller.php:238
+msgid "Logo/Desc"
+msgstr ""
+
+#: admin/controller.php:239
+msgid "Import/Export"
+msgstr ""
+
+#: admin/controller.php:240
+#: admin/controller.php:302
+msgid "Help & Support"
+msgstr ""
+
+#: admin/controller.php:269
+msgid "Module Status"
+msgstr ""
+
+#: admin/controller.php:279
+msgid "Available in Pro Version"
+msgstr ""
+
+#: admin/controller.php:293
+msgid "Documentation"
+msgstr ""
+
+#: admin/controller.php:293
+msgid "Guides and how-tos"
+msgstr ""
+
+#: admin/controller.php:294
+msgid "Request support"
+msgstr ""
+
+#: admin/controller.php:294
+msgid "Get help from our team"
+msgstr ""
+
+#: admin/controller.php:295
+msgid "More extensions"
+msgstr ""
+
+#: admin/controller.php:295
+msgid "Other plugins by us"
+msgstr ""
+
+#: admin/controller.php:303
+msgid "Get help and resources"
+msgstr ""
+
+#: admin/controller.php:304
+msgid "Close log"
+msgstr ""
+
+#: admin/controller.php:308
+msgid "System healthy"
+msgstr ""
+
+#: admin/controller.php:327
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: admin/controller.php:328
+msgid "Unlock advanced rules, more rate types, grouping & more"
+msgstr ""
+
+#: admin/controller.php:338
+msgid "Live debugging log"
+msgstr ""
+
+#: admin/controller.php:339
+msgid "LIVE"
+msgstr ""
+
+#: admin/controller.php:347
+msgid "Auto"
+msgstr ""
+
+#: admin/controller.php:350
+msgid "No log entries yet."
+msgstr ""
+
+#: admin/controller.php:353
+msgid "Connected"
+msgstr ""
+
+#: admin/controller.php:353
+msgid "entries"
+msgstr ""
+
+#: admin/controller.php:354
+msgid "View history"
+msgstr ""
+
+#: admin/controller.php:366
+msgid "None"
+msgstr ""
+
+#: admin/controller.php:379
+msgid "Flat Amount"
+msgstr ""
+
+#: admin/controller.php:380
+msgid "SubTotal"
+msgstr ""
+
+#: admin/controller.php:381
+msgid "SubTotal + Tax of SubTotal"
+msgstr ""
+
+#: admin/controller.php:402
+#: admin/controller.php:578
+msgid "New Method"
+msgstr ""
+
+#: admin/controller.php:403
+#: front/class-shipping-method.php:96
+msgid "Shipping"
+msgstr ""
+
+#: admin/controller.php:426
+msgid "Save Method"
+msgstr ""
+
+#: admin/controller.php:427
+msgid "Copy Method"
+msgstr ""
+
+#: admin/controller.php:428
+msgid "Remove Method"
+msgstr ""
+
+#: admin/controller.php:439
+msgid "Generic Rules"
+msgstr ""
+
+#: admin/controller.php:440
+msgid "Product Rules"
+msgstr ""
+
+#: admin/controller.php:441
+msgid "Price Setting"
+msgstr ""
+
+#: admin/controller.php:442
+msgid "Event/Condition"
+msgstr ""
+
+#: admin/controller.php:457
+msgid "Method ID"
+msgstr ""
+
+#: admin/controller.php:462
+msgid "Status"
+msgstr ""
+
+#: admin/controller.php:490
+msgid "A lot of features are available in Pro Version"
+msgstr ""
+
+#: admin/controller.php:506
+msgid "Delete All"
+msgstr ""
+
+#: admin/controller.php:526
+#: system/library/ocm/elements/image.php:21
+msgid "Remove"
+msgstr ""
+
+#: admin/controller.php:530
+msgid "No rows. Click Add New below."
+msgstr ""
+
+#: admin/controller.php:534
+msgid "Add New"
+msgstr ""
+
+#: admin/controller.php:546
+#: system/framework/traits/woo-helpers.php:48
+msgid "Permission denied."
+msgstr ""
+
+#: admin/controller.php:600
+msgid "Method not found."
+msgstr ""
+
+#: admin/controller.php:692
+msgid "Saving…"
+msgstr ""
+
+#: admin/controller.php:693
+msgid "Saved!"
+msgstr ""
+
+#: admin/controller.php:694
+msgid "Remove this method?"
+msgstr ""
+
+#: admin/controller.php:695
+msgid "Error loading method."
+msgstr ""
+
+#: admin/controller.php:696
+msgid "Error saving method."
+msgstr ""
+
+#: admin/controller.php:724
+msgid "Configure Extnify Shipping Rules from its dedicated page."
+msgstr ""
+
+#: admin/controller.php:726
+msgid "Open Extnify Shipping Rules"
+msgstr ""
+
+#: admin/views/settings.php:7
+msgid "Save All"
+msgstr ""
+
+#: admin/views/settings.php:8
+msgid "Clear Cache"
+msgstr ""
+
+#: admin/views/settings.php:20
+msgid "Global Settings"
+msgstr ""
+
+#: admin/views/settings.php:27
+msgid "Shipping Methods"
+msgstr ""
+
+#: admin/views/settings.php:46
+msgid "No methods yet."
+msgstr ""
+
+#: admin/views/settings.php:53
+msgid "Add New Method"
+msgstr ""
+
+#: admin/views/settings.php:74
+msgid "Loading…"
+msgstr ""
+
+#: bootstrap.php:56
+msgid "WooCommerce → Settings → Shipping"
+msgstr ""
+
+#. translators: %s: link to WooCommerce shipping settings
+#: bootstrap.php:58
+#, php-format
+msgid "Extnify Shipping Rules isn't in any zone yet. Add it in %s."
+msgstr ""
+
+#: front/class-shipping-method.php:31
+msgid "Zone-based shipping rules for WooCommerce."
+msgstr ""
+
+#: front/class-shipping-method.php:47
+msgid "Zone label"
+msgstr ""
+
+#: front/class-shipping-method.php:50
+msgid "Internal label for this zone instance — not shown to customers."
+msgstr ""
+
+#: system/framework/traits/woo-helpers.php:52
+msgid "Shipping cache cleared. Customers will see updated rates on their next page load."
+msgstr ""
+
+#: system/library/ocm/elements/image.php:19
+msgid "Select Image"
+msgstr ""
+
+#: system/library/ocm/misc.php:67
+msgid "Save Settings"
+msgstr ""

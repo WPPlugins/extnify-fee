@@ -1,0 +1,4 @@
+*** Extnify Fee Rules Changelog ***
+
+2026-09-03 - version 1.0.0
+* Initial release.

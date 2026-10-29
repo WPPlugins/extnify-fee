@@ -3,7 +3,7 @@
  * Plugin Name:       Extnify Fee Rules for WooCommerce
  * Plugin URI:        https://extnify.com/platforms/woocommerce
  * Description:       Conditional cart fees for WooCommerce — flat or percentage fees, gated by shipping zone, payment method or shipping method.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Extnify Labs LLC
  * Author URI:        https://extnify.com
  * License:           GPLv2 or later
