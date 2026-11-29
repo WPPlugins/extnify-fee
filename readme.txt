@@ -4,7 +4,7 @@ Tags: fees, surcharge, checkout, discount, woocommerce
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 Requires Plugins: woocommerce
 WC requires at least: 7.1.0
 WC tested up to: 11.0.1
@@ -19,7 +19,7 @@ Add conditional fees or discounts to the WooCommerce cart and checkout — flat 
 
 Create as many fees as you need, set each one as a flat amount or a percentage of the subtotal, and limit when it applies by shipping zone, payment method and shipping method. A positive amount adds a fee; a negative amount shows as a discount. Everything is managed from one simple screen, and a built-in live log shows you exactly why a fee did or didn't apply.
 
-[Read the documentation »](https://extnify.com/docs/woocommerce/extnify-fee-rules-woocommerce) | [Try the live demo »](https://wc-dev.extnify.com/?auto_login=extnify-fee)
+[Read the documentation »](https://extnify.com/docs/woocommerce/extnify-fee-rules-woocommerce) | [Try backend »](https://extnify-fee.extnify.com/wp-admin/) | [Try frontend »](https://extnify-fee.extnify.com/shop/)
 
 **See it in action:**
 
@@ -87,8 +87,9 @@ Your free fees carry over automatically — Pro shares the same data.
 
 = More plugins by Extnify =
 
-* **Extnify Shipping Rules** — build your own conditional WooCommerce shipping methods and rates.
-* **Extnify Offer Rules** — let customers pick selectable discounts or add-ons at checkout.
+* **Extnify Discount Rules** — rule-based product discounts shown as a sale across your store. [Free](https://wordpress.org/plugins/extnify-discount/) · [Pro](https://extnify.com/products/extnify-discount-rules-pro)
+* **Extnify Offer Rules** — selectable discounts and optional add-ons for the cart and checkout. [Free](https://wordpress.org/plugins/extnify-offer/) · [Pro](https://extnify.com/products/extnify-offer-rules-pro-for-woocommerce)
+* **Extnify Shipping Rules** — build your own conditional WooCommerce shipping methods and rates. [Free](https://wordpress.org/plugins/extnify-shipping/) · [Pro](https://extnify.com/products/extnify-shipping-pro-woocommerce)
 
 Extnify Fee Rules is built by Extnify, the team behind the X-FeePro extension for OpenCart.
 
@@ -140,6 +141,13 @@ Yes. Extnify Fee Rules and Extnify Fee Rules Pro share the same data, so your co
 
 == Changelog ==
 
+= 1.1.0 =
+* Rebuilt on the shared Extnify core, consistent with the other Extnify plugins.
+* Your existing fees and settings are moved to the new storage automatically on update — nothing to re-enter.
+* The database table now updates itself automatically after plugin updates.
+* New fees get a numbered default title (Fee Title 2, Fee Title 3, …).
+* Readme: new backend and frontend demo links.
+
 = 1.0.1 =
 * Expanded the plugin listing (features, demo, FAQ).
 * Corrected the in-admin Documentation link.
@@ -148,6 +156,9 @@ Yes. Extnify Fee Rules and Extnify Fee Rules Pro share the same data, so your co
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Your fees and settings are moved to the new storage automatically. As always, back up your site before updating.
 
 = 1.0.1 =
 Refreshed the plugin listing and corrected the in-admin Documentation link.

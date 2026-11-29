@@ -3,27 +3,53 @@
  * Data model for Extnify Fee Rules (free).
  *
  * IMPORTANT: this reads/writes the SAME table as the paid Extnify Fee Rules Pro
- * (`{prefix}xfeepro_methods`) so a customer can move between free and paid
+ * (`{prefix}extnify_fee_methods`) so a customer can move between free and paid
  * without losing their configured methods. Pro writes a superset of fields into
  * the `method_data` JSON; the free plugin simply reads the subset it understands
  * and ignores the rest.
  */
 defined( 'ABSPATH' ) || exit;
 
-class XFee_Model {
+class Extnify_Fee_Model {
 
     private $table;
 
     public function __construct() {
         global $wpdb;
-        $this->table = $wpdb->prefix . 'xfeepro_methods';
+        $this->table = $wpdb->prefix . 'extnify_fee_methods';
     }
 
     // ── Schema (shared table — CREATE IF NOT EXISTS, so either plugin may make it) ─
 
+    /** DB schema version -- bump when the table schema below changes. */
+    const DB_VERSION        = '1.0.0';
+    /** Per-plugin option storing the installed schema version. */
+    const DB_VERSION_OPTION = 'extnify_fee_db_version';
+
+    /**
+     * Idempotent schema sync. Runs on activation AND on every request (cheap option
+     * check); when the stored version is behind the code it re-runs dbDelta, so a
+     * plugin UPDATE that adds a column actually alters the live table (the activation
+     * hook does not fire on updates). dbDelta only adds/modifies columns, never drops.
+     */
+    public static function maybe_upgrade() {
+        global $wpdb;
+        if ( get_option( self::DB_VERSION_OPTION ) === self::DB_VERSION ) {
+            // Version says current — but verify the table actually EXISTS before trusting
+            // it. An uninstall/DB-reset can drop the table yet leave this option behind,
+            // which would otherwise block re-creation. Self-heal if it's gone.
+            $table = ( new self() )->table;
+            if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) {
+                return;
+            }
+        }
+        self::create_table();
+        update_option( self::DB_VERSION_OPTION, self::DB_VERSION );
+    }
+
     public static function create_table() {
         global $wpdb;
-        $table           = $wpdb->prefix . 'xfeepro_methods';
+        $table           = $wpdb->prefix . 'extnify_fee_methods';
         $charset_collate = $wpdb->get_charset_collate();
         $sql = "CREATE TABLE IF NOT EXISTS {$table} (
             id          INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -38,7 +64,7 @@ class XFee_Model {
 
     public static function drop_table() {
         global $wpdb;
-        $table = $wpdb->prefix . 'xfeepro_methods';
+        $table = $wpdb->prefix . 'extnify_fee_methods';
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name is $wpdb->prefix + a fixed string; identifiers can't be bound via prepare().
         $wpdb->query( "DROP TABLE IF EXISTS {$table}" );
     }

@@ -7,13 +7,14 @@
    Extnify theme tokens - change these to re-skin every plugin in one place.
    -------------------------------------------------------------------------- */
 :root {
-    /* Accent - WooCommerce purple */
-    --extnify-accent:        #7f54b3;
-    --extnify-accent-dark:   #6d3f9e;
-    --extnify-accent-darker: #5a3a8a;
-    --extnify-accent-tint:   #f5f0fb;
-    --extnify-accent-tint-2: #efe9fa;
-    --extnify-accent-border: #c4aee3;
+    /* Accent - Extnify blue */
+    --extnify-accent:        #3863e9;
+    --extnify-accent-dark:   #2a4ed2;   /* hover   */
+    --extnify-accent-darker: #1f3eb0;   /* pressed */
+    --extnify-accent-tint:   #eef2fd;   /* selected background */
+    --extnify-accent-tint-2: #e1e7fc;   /* hover background */
+    --extnify-accent-border: #b4c4f7;
+    --extnify-accent-ring:   rgba(56, 99, 233, .2);   /* focus ring */
 
     /* Text (WordPress admin neutrals) */
     --extnify-text:          #1d2327;
@@ -25,13 +26,23 @@
     --extnify-surface:       #fff;
     --extnify-bg:            #f6f7f7;
     --extnify-bg-soft:       #f0f0f1;
-    --extnify-border:        #c3c4c7;
-    --extnify-border-light:  #e2e2e4;
+    --extnify-border:        #dcdcde;
+    --extnify-border-light:  #e2e4e7;
+    --extnify-border-input:  #8c8f94;
 
     /* Semantic */
-    --extnify-link:          #2271b1;
+    --extnify-link:          #3863e9;
     --extnify-danger:        #d63638;
-    --extnify-success:       #4b8a5c;
+    --extnify-danger-tint:   #fcf0f1;
+    --extnify-success:       #007a3d;
+    --extnify-success-tint:  #e6f4ea;
+    --extnify-warning:       #996800;
+
+    /* Shape */
+    --extnify-radius-sm:     6px;   /* inputs, buttons, list items */
+    --extnify-radius:        8px;   /* small cards */
+    --extnify-radius-lg:     12px;  /* page-level cards */
+    --extnify-shadow:        0 1px 2px rgba(0, 0, 0, .04);
 
     /* Typography */
     --extnify-mono:          ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -42,6 +53,104 @@
    -------------------------------------------------------------------------- */
 .ext-wrap {
     max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons — one system for every Extnify screen.
+   WordPress 7 gives core .button a 40px min-height, 38px line-height and
+   2px corners, and any padding we add stacks on top of that (52px-tall
+   square buttons). Reset it once here: 36px, 6px corners, centred content.
+   `.ext-wrap .button` (0,2,0) beats `.wp-core-ui .button` by load order.
+     .button                → secondary (white, grey border)
+     .button.button-primary → primary (accent)
+     .button.button-small   → compact (30px)
+   -------------------------------------------------------------------------- */
+.ext-wrap .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    height: auto;
+    padding: 0 14px;
+    line-height: 1.2;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--extnify-text-soft);
+    background: var(--extnify-surface);
+    border: 1px solid var(--extnify-border);
+    border-radius: var(--extnify-radius-sm);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+
+.ext-wrap .button:hover {
+    color: var(--extnify-accent-dark);
+    background: var(--extnify-accent-tint);
+    border-color: var(--extnify-accent-border);
+}
+
+.ext-wrap .button:active {
+    background: var(--extnify-accent-tint-2);
+    box-shadow: none;
+}
+
+.ext-wrap .button:focus {
+    outline: none;
+    color: var(--extnify-accent-dark);
+    border-color: var(--extnify-accent);
+    box-shadow: 0 0 0 3px var(--extnify-accent-ring);
+}
+
+.ext-wrap .button.button-primary {
+    color: #fff;
+    background: var(--extnify-accent);
+    border-color: var(--extnify-accent);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--extnify-accent) 35%, transparent);
+}
+
+.ext-wrap .button.button-primary:hover {
+    color: #fff;
+    background: var(--extnify-accent-dark);
+    border-color: var(--extnify-accent-dark);
+}
+
+.ext-wrap .button.button-primary:active {
+    background: var(--extnify-accent-darker);
+    border-color: var(--extnify-accent-darker);
+    box-shadow: none;
+}
+
+.ext-wrap .button.button-primary:focus {
+    color: #fff;
+    border-color: var(--extnify-accent);
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--extnify-accent);
+}
+
+.ext-wrap .button.button-small {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.ext-wrap .button:disabled,
+.ext-wrap .button[disabled],
+.ext-wrap .button.disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.ext-wrap .button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    margin: 0;
+    flex-shrink: 0;
 }
 
 .ext-page-title {
@@ -98,8 +207,9 @@
     /* JS (extFitLayout) sets the exact fill height; this is a no-scroll fallback. */
     min-height: 600px;
     background: var(--extnify-surface);
-    border: 1px solid var(--extnify-border);
-    border-radius: 4px;
+    border: 1px solid var(--extnify-border-light);
+    border-radius: var(--extnify-radius-lg);
+    box-shadow: var(--extnify-shadow);
     overflow: hidden;
 }
 
@@ -110,14 +220,14 @@
     width: 260px;
     flex-shrink: 0;
     /* background: #fafafa; */
-    border-right: 1px solid #e0e0e2;
+    border-right: 1px solid var(--extnify-border-light);
     min-height: 600px;
     display: flex;
     flex-direction: column;
 }
 
 .ext-sidebar-section {
-    border-bottom: 1px solid #e0e0e2;
+    border-bottom: 1px solid var(--extnify-border-light);
 }
 
 /* Global Settings trigger */
@@ -175,7 +285,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    background: #fafafa
+    background: var(--extnify-bg)
 }
 
 /* Individual method item — card style */
@@ -186,20 +296,17 @@
     padding: 9px 10px 9px 12px;
     cursor: pointer;
     font-size: 12.5px;
-    color: #2c2c2c;
+    color: var(--extnify-text);
     background: var(--extnify-surface);
     border: 1px solid var(--extnify-border-light);
-    border-radius: 6px;
-    border-left: 3px solid #d0c8e0;
+    border-radius: var(--extnify-radius);
     transition: border-color .15s, box-shadow .15s, background .15s;
     position: relative;
 }
 
 .ext-method-item:hover {
-    border-color: #b49fd4;
-    border-left-color: var(--extnify-accent);
-    box-shadow: 0 1px 4px rgba(127,84,179,.1);
-    background: #faf8fd;
+    border-color: var(--extnify-accent-border);
+    background: var(--extnify-accent-tint);
 }
 
 /* Drag-to-reorder */
@@ -209,27 +316,26 @@
 
 .ext-method-item.ui-sortable-helper {
     cursor: grabbing;
-    box-shadow: 0 4px 12px rgba(127,84,179,.25);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--extnify-accent) 25%, transparent);
 }
 
 .ext-sort-placeholder {
-    border: 1px dashed #b49fd4 !important;
+    border: 1px dashed var(--extnify-accent-border) !important;
     background: var(--extnify-accent-tint) !important;
+    border-radius: var(--extnify-radius);
     visibility: visible !important;
 }
 
 .ext-method-item.ext-nav-active {
     background: var(--extnify-accent-tint);
     border-color: var(--extnify-accent);
-    border-left-color: var(--extnify-accent);
-    border-left-width: 4px;
-    box-shadow: 0 2px 6px rgba(127,84,179,.15);
-    color: var(--extnify-accent-darker);
+    box-shadow: 0 0 0 3px var(--extnify-accent-ring);
+    color: var(--extnify-accent);
     font-weight: 600;
 }
 
 .ext-method-item.ext-nav-active .ext-method-label {
-    color: var(--extnify-accent-darker);
+    color: var(--extnify-accent);
 }
 
 /* Label */
@@ -254,16 +360,16 @@
 }
 
 .ext-method-active .ext-method-status-dot {
-    background: #eafbea;
-    color: #2a7a2e;
-    border: 1px solid #b3e6b5;
+    background: var(--extnify-success-tint);
+    color: var(--extnify-success);
+    border: 1px solid transparent;
     content: 'On';
 }
 
 .ext-method-inactive .ext-method-status-dot {
-    background: #fdf0f0;
-    color: #a02020;
-    border: 1px solid #f5c6c6;
+    background: var(--extnify-danger-tint);
+    color: var(--extnify-danger);
+    border: 1px solid transparent;
 }
 
 /* Empty state */
@@ -282,44 +388,31 @@
 /* Add New Method button */
 .ext-add-method-wrap {
     padding: 12px 14px;
-    border-top: 1px solid #e0e0e2;
+    border-top: 1px solid var(--extnify-border-light);
     margin-top: auto;
-    background: #fafafa;
+    background: var(--extnify-bg);
 }
 
 .ext-add-method-wrap .button {
     width: 100%;
-    justify-content: center;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    min-height: 40px;
+    color: #fff;
     background: var(--extnify-accent);
     border-color: var(--extnify-accent);
-    color: var(--extnify-surface);
-    font-weight: 600;
-    font-size: 13px;
-    padding: 7px 0;
-    height: auto;
-    border-radius: 4px;
-    box-shadow: none;
-    transition: background .15s, border-color .15s;
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--extnify-accent) 35%, transparent);
 }
 
 .ext-add-method-wrap .button:hover,
 .ext-add-method-wrap .button:focus {
     background: var(--extnify-accent-dark);
     border-color: var(--extnify-accent-dark);
-    color: var(--extnify-surface);
-    box-shadow: none;
+    color: #fff;
 }
 
 .ext-add-method-wrap .button .dashicons {
-    font-size: 15px;
-    width: 15px;
-    height: 15px;
-    line-height: 1;
-    margin-top: 1px;
-    flex-shrink: 0;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
 }
 
 /* --------------------------------------------------------------------------
@@ -347,7 +440,7 @@
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    border-bottom: 2px solid var(--extnify-border-light);
+    border-bottom: 1px solid var(--extnify-border);
     margin-bottom: 20px;
     gap: 12px;
 }
@@ -361,36 +454,25 @@
 }
 
 .ext-global-save-wrap .button {
-    display: inline-flex;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 5px 16px;
-    height: auto;
-    line-height: 1.6;
-    box-shadow: none;
-    transition: background .15s, border-color .15s;
+    /* Sizing comes from the shared button system above. */
+    flex-shrink: 0;
 }
 
 .ext-global-save-wrap .button .dashicons {
     font-size: 16px;
     width: 16px;
     height: 16px;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .ext-global-save-wrap .button-primary {
     background: var(--extnify-accent);
-    border-color: var(--extnify-accent-dark);
+    border-color: var(--extnify-accent);
 }
 
 .ext-global-save-wrap .button-primary:hover,
 .ext-global-save-wrap .button-primary:focus {
     background: var(--extnify-accent-dark);
-    border-color: #5c3185;
+    border-color: var(--extnify-accent-darker);
     box-shadow: none;
 }
 
@@ -413,10 +495,10 @@
     color: var(--extnify-muted);
     background: transparent;
     border: none;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     border-radius: 0;
     padding: 8px 14px;
-    margin-bottom: -2px;
+    margin-bottom: -1px;
     text-decoration: none;
     transition: color .15s, border-color .15s;
     outline: none;
@@ -433,9 +515,9 @@
 .ext-subtab-nav .nav-tab-active,
 .ext-subtab-nav .nav-tab-active:hover {
     color: var(--extnify-accent);
-    font-weight: 700;
+    font-weight: 600;
     background: transparent;
-    border-bottom: 3px solid var(--extnify-accent);
+    border-bottom: 2px solid var(--extnify-accent);
     box-shadow: none;
 }
 
@@ -473,46 +555,61 @@
     justify-content: flex-end;   /* buttons on the right */
 }
 
-/* Icon-only action buttons (label shown via the native title tooltip) */
-.ext-icon-btn {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 30px;
-    min-height: 30px;
-    padding: 0 !important;
+/* Icon-only action buttons (label shown via the native title tooltip).
+   Save = primary; Copy / Clear cache = secondary; Delete = secondary with a
+   red icon. One accent, never a row of differently colored blocks. */
+.ext-wrap .ext-icon-btn {
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+    padding: 0;
     font-size: 0;                /* collapse the helper's trailing &nbsp; */
-    border: none !important;
-    border-radius: 4px;
-    color: var(--extnify-surface) !important;
-    transition: filter .12s ease, transform .06s ease;
 }
 
-.ext-icon-btn:hover  { filter: brightness(1.08); }
-.ext-icon-btn:active { transform: translateY(1px); }
-
-.ext-icon-btn .dashicons {
+.ext-wrap .ext-icon-btn .dashicons {
     font-size: 18px;
-    width: 17px;
-    height: 17px;
-    line-height: 1;
-    margin-bottom: 15px;
-    color: var(--extnify-surface);
+    width: 18px;
+    height: 18px;
 }
 
-/* Solid colored actions (OpenCart-style) */
-.ext-method-save    { background: #2ea043 !important; }   /* green  */
-.ext-method-copy    { background: #f0ad4e !important; }   /* orange */
-.ext-method-delete  { background: #e5484d !important; }   /* red    */
-.ext-toolbar-save   { background: var(--extnify-accent) !important; }   /* purple */
-.ext-clear-cache    { background: #2f6fed !important; }   /* blue   */
+.ext-wrap .ext-method-save,
+.ext-wrap .ext-toolbar-save {
+    color: #fff;
+    background: var(--extnify-accent);
+    border-color: var(--extnify-accent);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--extnify-accent) 35%, transparent);
+}
+
+.ext-wrap .ext-method-save:hover,
+.ext-wrap .ext-toolbar-save:hover,
+.ext-wrap .ext-method-save:focus,
+.ext-wrap .ext-toolbar-save:focus {
+    color: #fff;
+    background: var(--extnify-accent-dark);
+    border-color: var(--extnify-accent-dark);
+}
+
+.ext-wrap .ext-method-delete {
+    color: var(--extnify-danger);
+}
+
+.ext-wrap .ext-method-delete:hover,
+.ext-wrap .ext-method-delete:focus {
+    color: var(--extnify-danger);
+    background: var(--extnify-danger-tint);
+    border-color: var(--extnify-danger);
+}
+
+.ext-wrap .ext-method-delete:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--extnify-danger) 20%, transparent);
+}
 
 .ext-method-id-badge {
     display: inline-block;
     background: var(--extnify-bg-soft);
     padding: 2px 8px;
-    border-radius: 3px;
+    border-radius: 4px;
     font-family: monospace;
     font-size: 13px;
 }
@@ -524,7 +621,7 @@
     gap: 0;
     margin-bottom: 20px;
     padding-bottom: 0;
-    border-bottom: 2px solid var(--extnify-border-light);
+    border-bottom: 1px solid var(--extnify-border);
 }
 
 .ext-mtab-nav .nav-tab {
@@ -533,10 +630,10 @@
     color: var(--extnify-muted);
     background: transparent;
     border: none;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     border-radius: 0;
     padding: 8px 14px;
-    margin-bottom: -2px;
+    margin-bottom: -1px;
     text-decoration: none;
     transition: color .15s, border-color .15s;
     outline: none;
@@ -553,9 +650,9 @@
 .ext-mtab-nav .nav-tab-active,
 .ext-mtab-nav .nav-tab-active:hover {
     color: var(--extnify-accent);
-    font-weight: 700;
+    font-weight: 600;
     background: transparent;
-    border-bottom: 3px solid var(--extnify-accent);
+    border-bottom: 2px solid var(--extnify-accent);
     box-shadow: none;
 }
 
@@ -599,7 +696,7 @@
     font-size: 13px;
     padding: 6px 10px;
     height: auto;
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     border: 1px solid var(--extnify-border);
     box-shadow: none;
     transition: border-color .15s, box-shadow .15s;
@@ -620,7 +717,7 @@
     font-size: 13px;
     padding: 0px 8px;
     height: auto;
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     border: 1px solid var(--extnify-border);
     min-width: 175px;
     color: var(--extnify-text);
@@ -637,7 +734,7 @@
 .ext-wrap .form-table td textarea {
     font-size: 13px;
     padding: 6px 10px;
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     border: 1px solid var(--extnify-border);
     width: 100%;
     max-width: 420px;
@@ -688,7 +785,7 @@
 
 /* Alternating row tint */
 .ext-wrap .form-table tr:nth-child(even) {
-    background: #fafafa;
+    background: var(--extnify-bg);
 }
 
 /* Row separator */
@@ -742,7 +839,7 @@
     box-sizing: border-box;
     font-size: 13px;
     border-color: var(--extnify-accent-border);
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
 }
 
 .ocm-checkgroup-search .regular-text:focus {
@@ -755,8 +852,8 @@
 .ocm-checkgroup-checkbox {
     max-height: 180px;
     overflow-y: auto;
-    border: 1px solid #e0d8ef;
-    border-radius: 4px;
+    border: 1px solid var(--extnify-border-light);
+    border-radius: var(--extnify-radius-sm);
     padding: 8px 10px;
     background: var(--extnify-surface);
     column-count: 2;
@@ -804,7 +901,7 @@
     max-width: 220px;
     height: 36px;
     border-color: var(--extnify-accent-border);
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     flex-shrink: 0;
 }
 
@@ -820,7 +917,7 @@
     flex: 1;
     min-width: 250px;
     border: 1px solid var(--extnify-accent-border);
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     background: var(--extnify-surface);
     padding: 5px 8px;
     display: flex;
@@ -864,7 +961,7 @@
     right: 0;
     background: var(--extnify-surface);
     border: 1px solid var(--extnify-border);
-    border-radius: 3px;
+    border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0,0,0,.12);
     max-height: 180px;
     overflow-y: auto;
@@ -909,8 +1006,8 @@
     color: var(--extnify-text-soft);
     text-decoration: none;
     padding: 4px 12px;
-    border-radius: 4px;
-    background: #e0e0e0;
+    border-radius: var(--extnify-radius-sm);
+    background: var(--extnify-border-light);
     transition: background-color .15s ease, color .15s ease;
 }
 
@@ -961,7 +1058,7 @@
     background: var(--extnify-accent);
     color: var(--extnify-surface);
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: 12px;
 }
 
@@ -982,7 +1079,7 @@
     z-index: 9999;
     background: var(--extnify-surface);
     border: 1px solid var(--extnify-border);
-    border-radius: 3px;
+    border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0,0,0,.12);
     min-width: 240px;
     max-height: 200px;
@@ -1069,7 +1166,7 @@
 
 .ext-range-container td {
     padding: 4px 6px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--extnify-border-light);
     vertical-align: middle;
 }
 
@@ -1106,7 +1203,7 @@
     background: #f9f9f9;
     padding: 4px 8px;
     border: 1px solid #dcdcde;
-    border-radius: 3px;
+    border-radius: 4px;
 }
 
 .ext-sub-opt-row input {
@@ -1190,7 +1287,7 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     padding: 8px 12px;
-    border: 1px solid #e0d8ef;
+    border: 1px solid var(--extnify-border-light);
     text-align: left;
     white-space: nowrap;
 }
@@ -1200,13 +1297,13 @@
 
 .ext-group-table td {
     padding: 6px 10px;
-    border: 1px solid #ebebed;
+    border: 1px solid var(--extnify-border-light);
     vertical-align: middle;
     background: var(--extnify-surface);
 }
 
 .ext-group-table tbody tr:nth-child(even) td {
-    background: #faf8fd;
+    background: var(--extnify-accent-tint);
 }
 
 .ext-group-table tbody tr:hover td {
@@ -1224,7 +1321,7 @@
     font-size: 12px;
     padding: 4px 6px;
     height: auto;
-    border-radius: 3px;
+    border-radius: 4px;
     border: 1px solid var(--extnify-border);
     box-shadow: none;
     color: var(--extnify-text);
@@ -1243,7 +1340,7 @@
     font-size: 12px;
     padding: 4px 8px;
     height: auto;
-    border-radius: 3px;
+    border-radius: 4px;
     border: 1px solid var(--extnify-border);
     width: 100%;
     max-width: 260px;
@@ -1265,9 +1362,9 @@
     align-items: flex-start;
     gap: 10px;
     background: var(--extnify-accent-tint);
-    border: 1px solid #d4c4ef;
+    border: 1px solid var(--extnify-accent-border);
     border-left: 4px solid var(--extnify-accent);
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     padding: 12px 14px;
     margin-bottom: 16px;
     font-size: 13px;
@@ -1285,7 +1382,7 @@
 .ext-callout-body p {
     margin: 0 0 4px;
     line-height: 1.5;
-    color: #3d2664;
+    color: var(--extnify-text-soft);
 }
 
 .ext-callout-body p:last-child {
@@ -1317,10 +1414,10 @@
 }
 
 .ext-callout-body code {
-    background: rgba(127,84,179,.12);
+    background: color-mix(in srgb, var(--extnify-accent) 12%, transparent);
     color: var(--extnify-accent-darker);
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: 12px;
     font-family: monospace;
 }
@@ -1333,11 +1430,13 @@
    ========================================================================== */
 .ext-hs {
     display: grid;
-    grid-template-columns: minmax(320px, 430px) minmax(0, 480px);
-    justify-content: space-between;
+    /* Help column on the left; the log lives in a flexible track (1fr) that can never
+       overflow the container — so the panel stays on the right AND is always fully
+       visible, however wide the admin screen is (no more clipping at the edge). */
+    grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
     gap: 22px;
     align-items: stretch;
-    padding: 8px 2px 24px;
+    padding: 8px 8px 24px;
 }
 .ext-hs[data-log-open="0"] { grid-template-columns: minmax(320px, 430px); }
 .ext-hs[data-log-open="0"] .ext-hs-log { display: none; }
@@ -1409,6 +1508,7 @@
 .ext-hs-support .ext-hs-card-icon { background: #e6f4fb; color: #0a91c4; }
 .ext-hs-update  .ext-hs-card-icon { background: #e7f6ec; color: #38a355; }
 .ext-hs-ext     .ext-hs-card-icon { background: #fdf1dc; color: #e0921a; }
+.ext-hs-upgrade .ext-hs-card-icon { background: var(--extnify-accent); color: #fff; }
 
 .ext-hs-card-text { display: flex; flex-direction: column; flex: 1; line-height: 1.35; }
 .ext-hs-card-text strong { font-size: 14.5px; color: var(--extnify-text); }
@@ -1426,16 +1526,21 @@
     background: var(--extnify-surface); border: 1px solid var(--extnify-accent-dark);
     border-radius: 16px; box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
     overflow: hidden;
-    /* Fixed height so the panel is the same size on every filter (All/Info/Warn/
-       Error/Debug) — the body just scrolls within it. Sized to the viewport so
-       header + body + footer stay on-screen (no page scroll). */
     min-height: 0;
+    /* Fallback height before JS runs. The real sizing is done by hsSizeLog() in
+       admin.js, which measures the panel's ACTUAL top offset and sets the height so
+       the whole panel (incl. footer) fits the viewport, whatever sits above it. */
     height: calc(100vh - 280px);
     align-self: start;
+    /* Sit at the right of the flexible track, at a sensible reading width. The track
+       bounds it, so it can't be clipped; margin-left:auto pins it to the right. */
+    width: 100%;
+    max-width: 520px;
+    margin-left: auto;
 }
 .ext-hs-log-head {
     display: flex; align-items: center; gap: 12px;
-    padding: 15px 18px; border-bottom: 1px solid #f0f0f4;
+    padding: 15px 18px; border-bottom: 1px solid var(--extnify-bg-soft);
     background: var(--extnify-accent-dark);
 }
 .ext-hs .ext-hs-log-headicon {
@@ -1461,14 +1566,14 @@
 
 .ext-hs-log-tools {
     display: flex; align-items: center; gap: 12px;
-    padding: 11px 16px; border-bottom: 1px solid #f4f4f7;
+    padding: 11px 16px; border-bottom: 1px solid var(--extnify-bg-soft);
 }
 .ext-hs-filters { display: flex; gap: 3px; flex: 1; flex-wrap: wrap; }
 .ext-hs-filter {
     background: none; border: 0; cursor: pointer;
     font-size: 13px; color: #6b6f76; padding: 5px 12px; border-radius: 20px;
 }
-.ext-hs-filter:hover { background: #f4f4f7; }
+.ext-hs-filter:hover { background: var(--extnify-bg-soft); }
 .ext-hs-filter.active { background: var(--extnify-text); color: var(--extnify-surface); }
 .ext-hs-tools-right { display: flex; align-items: center; gap: 12px; }
 .ext-hs-auto { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: #6b6f76; cursor: pointer; }
@@ -1534,26 +1639,26 @@
 .ext-hs-lvl-error .ext-hs-badge { background: #fbe4e4; color: var(--extnify-danger); }
 
 .ext-hs-lvl-info  .ext-hs-bubble { background: #f3f8fd; border-color: #dcebf8; }
-.ext-hs-lvl-debug .ext-hs-bubble { background: #f7f4fc; border-color: #e6dcf4; }
+.ext-hs-lvl-debug .ext-hs-bubble { background: var(--extnify-accent-tint); border-color: var(--extnify-accent-tint-2); }
 .ext-hs-lvl-warn  .ext-hs-bubble { background: #fdf8ec; border-color: #f2e4c3; }
 .ext-hs-lvl-error .ext-hs-bubble { background: #fdf1f1; border-color: #f4d4d4; }
 .ext-hs-lvl-error .ext-hs-text  { color: #b3312f; }
 
 .ext-hs-log-foot {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px; border-top: 1px solid #f0f0f4;
+    padding: 12px 16px; border-top: 1px solid var(--extnify-bg-soft);
 }
 .ext-hs-conn { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #82868b; }
-.ext-hs .ext-hs-history.button {
+.ext-wrap .ext-hs .ext-hs-history.button {
     background: var(--extnify-text); border-color: var(--extnify-text); color: var(--extnify-surface);
-    border-radius: 8px; box-shadow: none;
-    display: inline-flex; align-items: center; gap: 5px; padding: 5px 13px; height: auto;
 }
-.ext-hs .ext-hs-history.button:hover { background: #000; border-color: #000; }
-.ext-hs .ext-hs-history .dashicons { font-size: 15px; width: 15px; height: 27px; }
+.ext-wrap .ext-hs .ext-hs-history.button:hover,
+.ext-wrap .ext-hs .ext-hs-history.button:focus { background: #000; border-color: #000; color: var(--extnify-surface); }
 
 @media (max-width: 1100px) {
     .ext-hs, .ext-hs[data-log-open="1"] { grid-template-columns: 1fr; }
+    /* Stacked: full-width instead of a right-pinned 520px panel. */
+    .ext-hs-log { max-width: none; margin-left: 0; }
 }
 
 /* --------------------------------------------------------------------------
@@ -1563,7 +1668,7 @@
     padding: 20px;
     background: var(--extnify-surface);
     border: 1px solid var(--extnify-border);
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
 }
 
 /* --------------------------------------------------------------------------
@@ -1604,7 +1709,7 @@ tr.ext-dep-hidden {
     flex-direction: column;
     gap: 12px;
     background: var(--extnify-surface);
-    border: 1px solid #e0d8ef;
+    border: 1px solid var(--extnify-border-light);
     border-radius: 6px;
     padding: 18px 20px;
 }
@@ -1614,7 +1719,7 @@ tr.ext-dep-hidden {
     align-items: center;
     gap: 8px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #f0ebfa;
+    border-bottom: 1px solid var(--extnify-accent-tint-2);
 }
 
 .ext-io-icon {
@@ -1648,7 +1753,7 @@ tr.ext-dep-hidden {
     background: #fff8e5;
     border: 1px solid #f0c040;
     border-left: 3px solid #dba617;
-    border-radius: 3px;
+    border-radius: 4px;
     padding: 7px 10px;
     font-size: 12px;
     color: #7a5d00;
@@ -1682,20 +1787,12 @@ tr.ext-dep-hidden {
 }
 
 .ext-wrap .ext-file-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    cursor: pointer;
     flex-shrink: 0;
-    padding: 4px 10px;
-    height: auto;
-    line-height: 1;
 }
 
-.ext-file-label:focus-within {
+.ext-wrap .ext-file-label:focus-within {
     border-color: var(--extnify-accent);
-    box-shadow: 0 0 0 1px var(--extnify-accent);
+    box-shadow: 0 0 0 3px var(--extnify-accent-ring);
 }
 
 .ext-file-name {
@@ -1724,52 +1821,35 @@ tr.ext-dep-hidden {
 .ext-wrap .ext-io-btn,
 .ext-wrap a.ext-io-btn:link,
 .ext-wrap a.ext-io-btn:visited {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    color: #fff;
     background: var(--extnify-accent);
-    border-color: var(--extnify-accent-dark);
-    color: var(--extnify-surface);
-    font-weight: 600;
-    font-size: 13px;
-    padding: 6px 14px;
-    height: auto;
-    box-shadow: none;
-    text-decoration: none;
-    transition: background .15s, border-color .15s;
+    border-color: var(--extnify-accent);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--extnify-accent) 35%, transparent);
 }
 
 .ext-wrap .ext-io-btn:hover,
 .ext-wrap .ext-io-btn:focus {
     background: var(--extnify-accent-dark);
-    border-color: #5c3185;
-    color: var(--extnify-surface);
-    box-shadow: none;
+    border-color: var(--extnify-accent-dark);
+    color: #fff;
 }
 
 .ext-wrap .ext-io-btn .dashicons,
 .ext-wrap .ext-file-label .dashicons {
-    font-size: 15px;
-    width: 15px;
-    height: 15px;
-    line-height: 1;
-    flex-shrink: 0;
-    vertical-align: middle;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
 }
 
 .ext-wrap .ext-io-btn-export,
 .ext-wrap a.ext-io-btn-export:link,
 .ext-wrap a.ext-io-btn-export:visited {
-    background: var(--extnify-link);
-    border-color: #135e96;
-    color: var(--extnify-surface);
+    color: #fff;
 }
 
 .ext-wrap .ext-io-btn-export:hover,
 .ext-wrap .ext-io-btn-export:focus {
-    background: #135e96;
-    border-color: #0a4b78;
-    color: var(--extnify-surface);
+    color: #fff;
 }
 
 @media ( max-width: 640px ) {
@@ -1803,7 +1883,7 @@ tr.ext-dep-hidden {
     .ext-sidebar-item.ext-method-item {
         border-left: none;
         border: 1px solid var(--extnify-border);
-        border-radius: 3px;
+        border-radius: 4px;
         padding: 6px 10px;
     }
 }
@@ -2006,7 +2086,7 @@ tr.ext-dep-hidden {
 /* "Group in groups" is the group table's footer row — separate it from the 10
    group rows and align its label + dropdown with the columns above. */
 .ext-group-table tfoot .ext-group-foot-row td {
-    border-top: 2px solid #d9cded;
+    border-top: 2px solid var(--extnify-accent-border);
     background: var(--extnify-accent-tint);
 }
 
@@ -2120,9 +2200,9 @@ tr.ext-dep-hidden {
     color: var(--extnify-link);
     font-style: normal;
     text-decoration: none;
-    border: 1px solid #b7d3ea;
+    border: 1px solid var(--extnify-accent-border);
     border-radius: 20px;
-    background: #f0f6fc;
+    background: var(--extnify-accent-tint);
 }
 
 .ocm-more a.ocm-more-toggle:hover,
@@ -2136,8 +2216,8 @@ tr.ext-dep-hidden {
     margin-top: 8px;
     padding: 12px 14px;
     background: var(--extnify-bg);
-    border: 1px solid #e0e0e0;
-    border-radius: 4px;
+    border: 1px solid var(--extnify-border-light);
+    border-radius: var(--extnify-radius-sm);
     font-size: 13px;
     line-height: 1.5;
     color: var(--extnify-muted);
@@ -2152,7 +2232,7 @@ tr.ext-dep-hidden {
     padding: 11px 15px;
     background: #e5f4fb;
     border: 1px solid #b6def0;
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     font-size: 13px;
     line-height: 1.5;
     color: #0b4a5e;
@@ -2287,7 +2367,7 @@ tr.ext-dep-hidden {
 .ocm-more-container table td,
 .ext-ph-table td {
     padding: 5px 10px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--extnify-border-light);
     vertical-align: top;
     background: var(--extnify-surface);
 }
@@ -2303,7 +2383,7 @@ tr.ext-dep-hidden {
 .ocm-more-container code {
     background: #eef2f5;
     padding: 1px 5px;
-    border-radius: 3px;
+    border-radius: 4px;
     font-size: 12px;
 }
 
@@ -2320,7 +2400,7 @@ tr.ext-dep-hidden {
 .wp-core-ui .ext-autofill-remove-all {
     background: #909090;
     border-color: #909090;
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     /* Fixed metrics so both (default .button and .button-small) render identically. */
     padding: 3px 11px;
     font-size: 12px;
@@ -2355,8 +2435,8 @@ tr.ext-dep-hidden {
     overflow-y: auto;
     padding: 6px;
     background: var(--extnify-surface);
-    border: 1px solid #b7d3ea;
-    border-radius: 4px;
+    border: 1px solid var(--extnify-accent-border);
+    border-radius: var(--extnify-radius-sm);
     box-shadow: 0 6px 18px rgba(0,0,0,.14);
     column-count: 1;   /* one option per line (base uses 2 columns) */
     column-gap: 0;
@@ -2411,7 +2491,7 @@ tr.ext-dep-hidden {
     padding: 2px 6px 2px 9px;
     background: var(--extnify-accent);
     color: var(--extnify-surface);
-    border-radius: 4px;
+    border-radius: var(--extnify-radius-sm);
     font-size: 12px;
     line-height: 1.6;
 }

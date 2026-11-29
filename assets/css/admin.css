@@ -2,7 +2,7 @@
    Extnify Fee Rules - plugin-specific admin overrides.
 
    The shared look (brand tokens + all components) lives in the Extnify theme:
-   assets/css/theme.css, injected at build from shared-resources-wp/common/theme/.
+   assets/css/theme.css, injected at build from shared-resources/theme/.
    It loads FIRST; this file loads after it, so anything here overrides the theme.
 
    Add ONLY styles unique to this plugin below. Override a token to re-skin, e.g.

@@ -1,6 +1,6 @@
 <?php
-use Extnify\XFee\Ocm\Form;
-use Extnify\XFee\Ocm\Misc;
+use Extnify\Fee\Ui\Form;
+use Extnify\Fee\Ui\Misc;
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -11,23 +11,23 @@ defined( 'ABSPATH' ) || exit;
  * "Available in Pro Version" placeholders.
  *
  * Shared identity with Pro (so the data table stays compatible):
- *   • global option / field prefix / nonce group  = `x_feepro`
- *   • per-method field prefix                      = `xfeepro`
+ *   • global option / field prefix / nonce group  = `extnify_fee`
+ *   • per-method field prefix                      = `extnify_fee`
  * The admin PAGE slug is `extnify-fee` (same as Pro).
  */
-class XFee_Back {
+class Extnify_Fee_Back {
 
-    use XFee_Woo_Helpers; // ajax_get_zones() for the Shipping Zone field
+    use Extnify_Fee_Woo_Helpers; // ajax_get_zones() for the Shipping Zone field
 
     /** @var Form */   private $form;
     /** @var Misc */   private $misc;
-    /** @var XFee_Model */ private $model;
+    /** @var Extnify_Fee_Model */ private $model;
     /** @var array */      private $langs_data;
 
-    private static function group() { return 'x_feepro'; } // shared option + field prefix + nonce
+    private static function group() { return 'extnify_fee'; } // shared option + field prefix + nonce
     private static function slug()  { return 'extnify-fee'; } // admin page slug
 
-    public function __construct( XFee_Model $model ) {
+    public function __construct( Extnify_Fee_Model $model ) {
         $this->model      = $model;
         $this->form       = new Form();
         $this->misc       = new Misc( self::group() );
@@ -39,7 +39,7 @@ class XFee_Back {
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 
         // AJAX action names are prefixed with this plugin's unique group
-        // (e.g. wp_ajax_x_feepro_load_method) so two active Extnify plugins never
+        // (e.g. wp_ajax_extnify_fee_load_method) so two active Extnify plugins never
         // register the same hook — otherwise both handlers fire on one request.
         $ajax = array( 'load_method', 'save_method', 'delete_method',
                        'copy_method', 'reorder_methods', 'get_zones',
@@ -166,6 +166,8 @@ class XFee_Back {
     }
 
     private function tab_gs_general( array $setting ) {
+        // Default the global Sort Order to 0 when unset (new installs show 0, not blank).
+        $setting = array_merge( array( 'sort_order' => '0' ), $setting );
         $this->form->setPreset( $setting );
         $html  = '<table class="form-table" role="presentation"><tbody>';
         $html .= $this->form->get( 'input',  array( 'name' => 'sort_order', 'type' => 'number' ) );
@@ -176,12 +178,12 @@ class XFee_Back {
     }
 
     /**
-     * "Available in Pro Version" placeholder. On the wp.org build (XFEE_UPGRADE_URL
+     * "Available in Pro Version" placeholder. On the wp.org build (EXTNIFY_FEE_UPGRADE_URL
      * set) it links to the Pro product page; on the WooCommerce build (constant
      * empty) it stays plain text — no external upsell link (Marketplace rules).
      */
     private function pro_placeholder( $text = null, $icon = 'dashicons-lock' ) {
-        $url   = defined( 'XFEE_UPGRADE_URL' ) ? (string) XFEE_UPGRADE_URL : '';
+        $url   = defined( 'EXTNIFY_FEE_UPGRADE_URL' ) ? (string) EXTNIFY_FEE_UPGRADE_URL : '';
         $label = ( null === $text ) ? esc_html__( 'Available in Pro Version', 'extnify-fee' ) : esc_html( $text );
         $body  = ( '' !== $url )
             ? '<a class="ext-pro-link" href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . $label . '</a>'
@@ -194,7 +196,7 @@ class XFee_Back {
 
     /** Help & Support — support links only (the live debug log is a Pro feature). */
     private function tab_gs_help() {
-        $ver     = defined( 'XFEE_PLUGIN_VERSION' ) ? XFEE_PLUGIN_VERSION : '1.0.0';
+        $ver     = defined( 'EXTNIFY_FEE_PLUGIN_VERSION' ) ? EXTNIFY_FEE_PLUGIN_VERSION : '1.0.0';
         $wp_ver  = get_bloginfo( 'version' );
         $php_ver = preg_replace( '/^(\d+\.\d+).*/', '$1', PHP_VERSION );
         $wc_ver  = defined( 'WC_VERSION' ) ? WC_VERSION : ( function_exists( 'WC' ) ? WC()->version : '—' );
@@ -233,8 +235,8 @@ class XFee_Back {
         // Upgrade-to-Pro card — shown only when the build sets an upgrade URL
         // (WordPress.org build). The WooCommerce build ships an empty URL, so the
         // card is dropped entirely (the marketplace owns the upsell there).
-        if ( defined( 'XFEE_UPGRADE_URL' ) && XFEE_UPGRADE_URL ) {
-            $html .= '<a href="' . esc_url( XFEE_UPGRADE_URL ) . '" target="_blank" rel="noopener" class="ext-hs-card ext-hs-upgrade">'
+        if ( defined( 'EXTNIFY_FEE_UPGRADE_URL' ) && EXTNIFY_FEE_UPGRADE_URL ) {
+            $html .= '<a href="' . esc_url( EXTNIFY_FEE_UPGRADE_URL ) . '" target="_blank" rel="noopener" class="ext-hs-card ext-hs-upgrade">'
                    . '<span class="ext-hs-card-icon dashicons dashicons-star-filled"></span>'
                    . '<span class="ext-hs-card-text"><strong>' . esc_html__( 'Upgrade to Pro', 'extnify-fee' ) . '</strong>'
                    . '<span>' . esc_html__( 'Unlock advanced rules, more rate types, grouping & more', 'extnify-fee' ) . '</span></span>'
@@ -327,9 +329,9 @@ class XFee_Back {
             return $out;
         }
 
-        $extnify = null; // the Extnify shipping method (free 'x_shipping' or pro 'x_shipping_pro').
+        $extnify = null; // the Extnify shipping method (free 'extnify_shipping' or pro 'extnify_shipping_pro').
         foreach ( WC()->shipping()->get_shipping_methods() as $method ) {
-            if ( in_array( $method->id, array( 'x_shipping', 'x_shipping_pro' ), true ) ) {
+            if ( in_array( $method->id, array( 'extnify_shipping', 'extnify_shipping_pro' ), true ) ) {
                 $extnify = $method; // expanded into rows below — don't list the collapsed type.
                 continue;
             }
@@ -338,7 +340,7 @@ class XFee_Back {
 
         if ( $extnify ) {
             global $wpdb;
-            $table = $wpdb->prefix . 'xshippingpro_methods';
+            $table = $wpdb->prefix . 'extnify_shipping_methods';
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- checking existence of a fixed prefixed table.
             if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) {
                 $prefix = $extnify->get_method_title();
@@ -375,7 +377,7 @@ class XFee_Back {
             'shipping'     => array(),
             'shipping_all' => '1',
             'tax_class_id' => '',
-            'sort_order'   => '',
+            'sort_order'   => '0',
             'status'       => '1',
             'rate_type'    => 'flat',
             'cost'         => '',
@@ -389,7 +391,7 @@ class XFee_Back {
         $postfix     = ( '' !== (string) $id_postfix ) ? (string) $id_postfix : (string) $method_id;
 
         $this->form
-            ->setBasename( 'xfeepro' )
+            ->setBasename( 'extnify_fee' )
             ->setPreset( $method_data )
             ->setIDPostfix( $postfix )
             ->setOptions( $this->get_form_builder_options() )
@@ -497,7 +499,7 @@ class XFee_Back {
         $row     = $id ? $this->model->getDataById( $id ) : null;
         $mdata   = $row ? $row['method_data'] : array();
 
-        $this->form->setBasename( 'xfeepro' )->setLangs( $this->langs_data );
+        $this->form->setBasename( 'extnify_fee' )->setLangs( $this->langs_data );
         $id_postfix = $id ? (string) $id : ( $postfix ?: 'new' );
         wp_send_json_success( array( 'html' => $this->get_form_data( $mdata, $id, $id_postfix ), 'id' => $id ) );
     }
@@ -505,7 +507,7 @@ class XFee_Back {
     public function ajax_save_method() {
         $this->check_ajax_auth();
         $id      = isset( $_POST['ext_method_id'] ) ? sanitize_text_field( wp_unslash( $_POST['ext_method_id'] ) ) : 'new'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in check_ajax_auth()
-        $posted  = isset( $_POST['xfeepro'] ) ? (array) wp_unslash( $_POST['xfeepro'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified in check_ajax_auth(); sanitized in sanitize_method()
+        $posted  = isset( $_POST['extnify_fee'] ) ? (array) wp_unslash( $_POST['extnify_fee'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified in check_ajax_auth(); sanitized in sanitize_method()
         $is_new  = ( 'new' === $id || ! $id );
         $mdata   = $this->sanitize_method( $posted, $is_new ? 0 : (int) $id );
         $display = isset( $mdata['display'] ) ? $mdata['display'] : __( 'New Method', 'extnify-fee' );
@@ -541,7 +543,7 @@ class XFee_Back {
     public function ajax_debug_log() {
         $this->check_ajax_auth();
         $limit   = isset( $_REQUEST['limit'] ) ? max( 1, min( 500, (int) $_REQUEST['limit'] ) ) : 60; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce verified in check_ajax_auth(); value is int-clamped
-        $log     = get_transient( 'x_feepro_debug_log' );
+        $log     = get_transient( 'extnify_fee_debug_log' );
         $entries = array();
         if ( is_array( $log ) ) {
             foreach ( array_slice( $log, -$limit ) as $row ) {
@@ -558,7 +560,7 @@ class XFee_Back {
     /** Clear the debug log. */
     public function ajax_debug_clear() {
         $this->check_ajax_auth();
-        delete_transient( 'x_feepro_debug_log' );
+        delete_transient( 'extnify_fee_debug_log' );
         wp_send_json_success();
     }
 
@@ -605,14 +607,14 @@ class XFee_Back {
         if ( 'woocommerce_page_' . self::slug() !== $hook ) {
             return;
         }
-        $theme_path = XFEE_PLUGIN_PATH . 'assets/css/theme.css';
-        $css_path   = XFEE_PLUGIN_PATH . 'assets/css/admin.css';
-        $js_path    = XFEE_PLUGIN_PATH . 'assets/js/admin.js';
+        $theme_path = EXTNIFY_FEE_PLUGIN_PATH . 'assets/css/theme.css';
+        $css_path   = EXTNIFY_FEE_PLUGIN_PATH . 'assets/css/admin.css';
+        $js_path    = EXTNIFY_FEE_PLUGIN_PATH . 'assets/js/admin.js';
         // Shared Extnify theme (brand tokens + components) loads first…
-        wp_enqueue_style(  'extnify-theme', XFEE_PLUGIN_URL . 'assets/css/theme.css', array(), file_exists( $theme_path ) ? filemtime( $theme_path ) : XFEE_PLUGIN_VERSION );
+        wp_enqueue_style(  'extnify-theme', EXTNIFY_FEE_PLUGIN_URL . 'assets/css/theme.css', array(), file_exists( $theme_path ) ? filemtime( $theme_path ) : EXTNIFY_FEE_PLUGIN_VERSION );
         // …then this plugin's own overrides, so they win via the cascade.
-        wp_enqueue_style(  'extnify-fee-admin', XFEE_PLUGIN_URL . 'assets/css/admin.css', array( 'extnify-theme' ), file_exists( $css_path ) ? filemtime( $css_path ) : XFEE_PLUGIN_VERSION );
-        wp_enqueue_script( 'extnify-fee-admin', XFEE_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'jquery-ui-sortable' ), file_exists( $js_path ) ? filemtime( $js_path ) : XFEE_PLUGIN_VERSION, true );
+        wp_enqueue_style(  'extnify-fee-admin', EXTNIFY_FEE_PLUGIN_URL . 'assets/css/admin.css', array( 'extnify-theme' ), file_exists( $css_path ) ? filemtime( $css_path ) : EXTNIFY_FEE_PLUGIN_VERSION );
+        wp_enqueue_script( 'extnify-fee-admin', EXTNIFY_FEE_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'jquery-ui-sortable' ), file_exists( $js_path ) ? filemtime( $js_path ) : EXTNIFY_FEE_PLUGIN_VERSION, true );
         wp_localize_script( 'extnify-fee-admin', 'extnifyFeeAdmin', array(
             'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
             'prefix'      => self::group() . '_',
@@ -633,7 +635,7 @@ class XFee_Back {
     private function view( $template, array $data = array() ) {
         // basename() strips any path components, so $template can only resolve to a
         // file inside admin/views/ — no directory traversal via the include below.
-        $file = XFEE_PLUGIN_PATH . 'admin/views/' . basename( (string) $template ) . '.php';
+        $file = EXTNIFY_FEE_PLUGIN_PATH . 'admin/views/' . basename( (string) $template ) . '.php';
         if ( ! file_exists( $file ) ) {
             return;
         }

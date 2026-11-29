@@ -143,7 +143,7 @@ jQuery( function ( $ ) {
 
     // Load a blank method form into a new pane keyed by a temporary id. The
     // method is NOT persisted until the user clicks Save / Save All.
-    function loadNewMethodPane( tempId, label ) {
+    function loadNewMethodPane( tempId, label, seq ) {
         var $loading = $( '#ext-method-loading' );
         var $content = $( '#ext-method-content' );
         $( '#ext-global-panel' ).removeClass( 'active' ).hide();
@@ -163,7 +163,11 @@ jQuery( function ( $ ) {
                     initMethodPanel( $pane, '' );
                     // Seed the admin name with the default label so the sidebar
                     // and the persisted record agree ("Untitled Method N").
-                    $pane.find( '[name="xfeepro[display]"]' ).val( label );
+                    $pane.find( '[name="extnify_fee[display]"]' ).val( label );
+                    // Give the customer-facing Method Title a matching number too.
+                    if ( seq ) {
+                        $pane.find( '[name="extnify_fee[name]"]' ).val( 'Fee Title ' + seq );
+                    }
                 } else {
                     $content.append( '<div class="ext-method-pane"><p class="ext-error">' + ( i18n.loadError || 'Error loading method.' ) + '</p></div>' );
                 }
@@ -183,7 +187,7 @@ jQuery( function ( $ ) {
         var label  = 'Untitled Method ' + newMethodSeq;
         var $item  = addMethodSidebarItem( tempId, label, true );
         sidebarItemActive( $item );
-        loadNewMethodPane( tempId, label );
+        loadNewMethodPane( tempId, label, newMethodSeq );
     });
 
     // ── Top toolbar: Save All ──────────────────────────────────────────────────
@@ -249,7 +253,7 @@ jQuery( function ( $ ) {
     // existing ones) and updates it in place — re-keying the placeholder to the
     // real DB id. Falls back to creating an item if none is found.
     function updateSidebarItem( $form, oldId, newId, display ) {
-        var status      = $form.find( '[name="xfeepro[status]"]' ).val();
+        var status      = $form.find( '[name="extnify_fee[status]"]' ).val();
         var isActive    = status === '1';
         var statusClass = isActive ? 'ext-method-active' : 'ext-method-inactive';
         var badgeText   = isActive ? 'Enabled' : 'Disabled';
@@ -266,7 +270,7 @@ jQuery( function ( $ ) {
     }
 
     // ── Live sidebar label: reflect the Admin Name as you type ─────────────────
-    $( document ).on( 'input', '.ext-method-form [name="xfeepro[display]"]', function () {
+    $( document ).on( 'input', '.ext-method-form [name="extnify_fee[display]"]', function () {
         var val = $( this ).val();
         if ( ! val.trim() ) return;   // don't blank the sidebar item
         var id = $( this ).closest( '.ext-method-pane' ).attr( 'data-method-id' );
@@ -274,7 +278,7 @@ jQuery( function ( $ ) {
     });
 
     // ── Live sidebar status: reflect the Status select as you change it ────────
-    $( document ).on( 'change', '.ext-method-form [name="xfeepro[status]"]', function () {
+    $( document ).on( 'change', '.ext-method-form [name="extnify_fee[status]"]', function () {
         var isActive = $( this ).val() === '1';
         var id    = $( this ).closest( '.ext-method-pane' ).attr( 'data-method-id' );
         var $item = $( '#ext-method-list .ext-method-item[data-method-id="' + id + '"]' );
@@ -328,7 +332,7 @@ jQuery( function ( $ ) {
         csrfPost({ action: actionPrefix + 'copy_method', method_id: id })
             .done( function ( resp ) {
                 if ( resp.success ) {
-                    var enabled = $form.find( '[name="xfeepro[status]"]' ).val() === '1';
+                    var enabled = $form.find( '[name="extnify_fee[status]"]' ).val() === '1';
                     var $item   = addMethodSidebarItem( resp.data.id, resp.data.display, enabled );
                     sidebarItemActive( $item );
                     loadMethod( resp.data.id );
@@ -400,7 +404,7 @@ jQuery( function ( $ ) {
 
     // ── Rate-type dependency logic ────────────────────────────────────────────
 
-    $( document ).on( 'change', '[name^="xfeepro"][name$="[rate_type]"]', function () {
+    $( document ).on( 'change', '[name^="extnify_fee"][name$="[rate_type]"]', function () {
         updateRateDeps( $( this ).closest( '.ext-method-form' ) );
     });
 
@@ -709,7 +713,7 @@ jQuery( function ( $ ) {
             var cLabel = $form.find( '.ext-cz-country option[value="' + cc + '"]' ).text().replace( /^\w+:\s*/, '' );
             $form.find( 'tr.ext-zone-row .ocm-checkgroup-checkbox' ).append(
                 '<label class="ext-cz-label">'
-                + '<input type="checkbox" name="xfeepro[zone][]" value="' + escAttr( val ) + '" checked /> '
+                + '<input type="checkbox" name="extnify_fee[zone][]" value="' + escAttr( val ) + '" checked /> '
                 + escHtml( cLabel + ' — ' + label )
                 + '</label>'
             );
@@ -927,7 +931,7 @@ jQuery( function ( $ ) {
     // Build a cost-table row. In Per Product Cost mode the Name cell holds the
     // chosen product (hidden id + name); otherwise it stays empty.
     function rangeRowHtml( idx ) {
-        var n = 'xfeepro[ranges][' + idx + ']';
+        var n = 'extnify_fee[ranges][' + idx + ']';
         // Free plugin: Start / End / Cost / Remove only (blocks, partial, per-product
         // are Pro). Keep this in sync with get_ranges_html() in the controller.
         return '<tr rel="' + idx + '">'
@@ -965,7 +969,7 @@ jQuery( function ( $ ) {
     $( document ).on( 'click', '.ext-add-sub-opt', function () {
         var $list = $( this ).closest( 'div' ).siblings( '.ext-sub-options-list' );
         subOptIndex = $list.find( '.ext-sub-opt-row' ).length;
-        var n   = 'xfeepro[sub_options][' + subOptIndex + ']';
+        var n   = 'extnify_fee[sub_options][' + subOptIndex + ']';
         $list.append(
             '<div class="ext-sub-opt-row" data-index="' + subOptIndex + '">'
             + '<input type="text" name="' + n + '[name]" placeholder="Option Name" class="regular-text" />'
@@ -1078,7 +1082,7 @@ jQuery( function ( $ ) {
             var $list = $form.find( '.ext-sub-options-list' );
             $list.empty();
             $.each( rows, function ( i, row ) {
-                var n = 'xfeepro[sub_options][' + i + ']';
+                var n = 'extnify_fee[sub_options][' + i + ']';
                 $list.append(
                     '<div class="ext-sub-opt-row" data-index="' + i + '">'
                     + '<input type="text" name="' + n + '[name]" value="' + escAttr( row.name || '' ) + '" class="regular-text" />'

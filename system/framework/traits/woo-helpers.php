@@ -1,12 +1,12 @@
 <?php
 /**
- * XFee_Woo_Helpers — WooCommerce-specific admin helpers shared across plugins:
+ * Extnify_Fee_Woo_Helpers — WooCommerce-specific admin helpers shared across plugins:
  * shipping-rate cache busting, zone (country→state) lookup, and brand
  * taxonomy detection. Composed into an admin controller.
  */
 defined( 'ABSPATH' ) || exit;
 
-trait XFee_Woo_Helpers {
+trait Extnify_Fee_Woo_Helpers {
 
     public function ajax_get_zones() {
         check_ajax_referer( 'ext_method_action', 'nonce' );
@@ -26,7 +26,7 @@ trait XFee_Woo_Helpers {
             foreach ( $states as $state_code => $state_name ) {
                 $zones[] = array(
                     'value' => $code . ':' . $state_code,
-                    'name'  => \Extnify\XFee\Ocm\Misc::decode( $country_name . ' — ' . $state_name ),
+                    'name'  => \Extnify\Fee\Ui\Misc::decode( $country_name . ' — ' . $state_name ),
                 );
             }
         }

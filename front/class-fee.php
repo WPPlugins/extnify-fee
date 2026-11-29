@@ -16,13 +16,17 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-class XFee_Fee {
+require_once __DIR__ . '/../system/extnify-core/traits/debug-log.php';
+
+class Extnify_Fee_Fee {
+
+    use Extnify_Debug_Log;
 
     /** Free understands only the flat rate type. */
     private static $free_types = array( 'flat' );
 
     /** Whether the global Debugging setting is on (computed per calculation). */
-    private $debug = false;
+    private $debug = null;
 
     /**
      * Apply every matching fee to the cart. Called once per totals calculation.
@@ -33,14 +37,14 @@ class XFee_Fee {
         // Global "Module Status" is the master switch (Global Settings → General).
         // When it is disabled, NO fees are applied — matching OpenCart. Absent =
         // enabled (so a fresh install with configured fees works out of the box).
-        $global = (array) get_option( 'x_feepro', array() );
+        $global = (array) get_option( 'extnify_fee', array() );
         $status = isset( $global['status'] ) ? (string) $global['status'] : '1';
         if ( '1' !== $status ) {
             $this->log( 'info', 'Module Status is disabled — no fees applied.' );
             return;
         }
 
-        $model = new XFee_Model();
+        $model = new Extnify_Fee_Model();
         $rows  = $model->getData();
         if ( empty( $rows ) ) {
             $this->log( 'info', 'No fee methods configured.' );
@@ -193,33 +197,8 @@ class XFee_Fee {
 
     // ── Debug log (gated by the global Debugging setting) ─────────────────────
 
-    private function debug_enabled(): bool {
-        $s = (array) get_option( 'x_feepro', array() );
-        return isset( $s['debug'] ) && '1' === (string) $s['debug'];
-    }
-
-    /**
-     * Append one entry to the debug log — only when Debugging is enabled.
-     * Stored in the database (a capped transient), never written to a file.
-     */
-    private function log( string $level, string $message ): void {
-        if ( ! $this->debug ) {
-            return;
-        }
-        $entries = get_transient( 'x_feepro_debug_log' );
-        if ( ! is_array( $entries ) ) {
-            $entries = array();
-        }
-        $entries[] = array(
-            'time'    => current_time( 'H:i:s' ),
-            'level'   => strtolower( $level ),
-            'message' => $message,
-        );
-        if ( count( $entries ) > 300 ) {
-            $entries = array_slice( $entries, -300 );
-        }
-        set_transient( 'x_feepro_debug_log', $entries, WEEK_IN_SECONDS );
-    }
+    protected function debug_option_key(): string { return 'extnify_fee'; }
+    protected function debug_log_key(): string    { return 'extnify_fee_debug_log'; }
 
     /** The free subset of a method's fields. */
     private function defaults(): array {

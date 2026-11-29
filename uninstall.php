@@ -11,8 +11,10 @@
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 // The debug log is transient (ephemeral) data — always clear it.
-delete_transient( 'x_feepro_debug_log' );
+delete_transient( 'extnify_fee_debug_log' );
 
-delete_option( 'x_feepro' );
+delete_option( 'extnify_fee' );
+// Drop the stored schema version so a later reinstall recreates the table.
+delete_option( 'extnify_fee_db_version' );
 require_once plugin_dir_path( __FILE__ ) . 'admin/model.php';
-XFee_Model::drop_table();
+Extnify_Fee_Model::drop_table();
